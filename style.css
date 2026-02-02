@@ -1,0 +1,933 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f9f0ff 0%, #fff0f7 100%);
+    color: #333;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #e63946;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    font-weight: 300;
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.letter-container {
+    flex: 3;
+    min-width: 300px;
+}
+
+.sidebar {
+    flex: 1;
+    min-width: 280px;
+}
+
+/* Envelope Styles */
+.envelope {
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(to bottom, #ff7eb3, #ff758c);
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(255, 118, 140, 0.4);
+    transition: all 0.5s ease;
+    overflow: hidden;
+}
+
+.envelope:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(255, 118, 140, 0.6);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 300px solid transparent;
+    border-right: 300px solid transparent;
+    border-top: 200px solid #ff4d6d;
+    z-index: 2;
+}
+
+.envelope-body {
+    text-align: center;
+    color: white;
+    z-index: 3;
+    position: relative;
+}
+
+.envelope-body p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.envelope-icon {
+    font-size: 4rem;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Letter Styles */
+.letter {
+    background: #fff9fb;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ffe4ec;
+    position: relative;
+    min-height: 400px;
+}
+
+.hidden {
+    display: none;
+}
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #ffccd5;
+}
+
+.letter-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: #a4133c;
+    font-size: 2.2rem;
+}
+
+.date {
+    color: #888;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.letter-body {
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+.letter-body p {
+    margin-bottom: 20px;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #e63946;
+    text-align: right;
+    margin-top: 20px;
+}
+
+/* Promise Card */
+/* Update the .promise-card styles */
+.promise-card {
+    width: 100%;
+    max-width: 500px;
+    height: 320px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+/* Update card front and back styles */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    padding: 20px;
+    transition: transform 0.8s;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.card-front {
+    background: linear-gradient(135deg, #ffccd5 0%, #ffb3c1 100%);
+    color: #800f2f;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-back {
+    background: linear-gradient(135deg, #ff8fa3 0%, #ff4d6d 100%);
+    color: white;
+    transform: rotateY(180deg);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.promise-card.flipped .card-front {
+    transform: rotateY(180deg);
+}
+
+.promise-card.flipped .card-back {
+    transform: rotateY(0);
+}
+
+/* Promise header styles */
+.promise-header {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    position: relative;
+}
+
+.year-badge {
+    position: absolute;
+    top: -10px;
+    right: 0;
+    background: #ffcc00;
+    color: #800f2f;
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 5px 15px;
+    border-radius: 20px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.promise-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin: 0 0 5px 0;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.promise-subtitle {
+    font-size: 1.2rem;
+    margin: 0;
+    opacity: 0.95;
+}
+
+.promise-subtitle strong {
+    color: #ffcc00;
+    font-weight: 700;
+}
+
+/* Promise body styles */
+.promise-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.promise-body p {
+    margin: 8px 0;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+/* Divider styles */
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    width: 100%;
+}
+
+.divider-line {
+    flex-grow: 1;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.divider-text {
+    padding: 0 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffcc00;
+    white-space: nowrap;
+}
+
+/* Countdown styles */
+.countdown {
+    margin: 10px 0;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    width: 100%;
+}
+
+#countdownTimer {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+#countdownTimer div {
+    display: flex;
+    flex-direction: column;
+}
+
+#countdownTimer span {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffcc00;
+}
+
+#countdownTimer small {
+    font-size: 0.8rem;
+    margin-top: 5px;
+    opacity: 0.9;
+}
+
+/* Flowers animation update */
+.flowers-animation {
+    position: relative;
+    height: 40px;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.flowers-animation i {
+    position: absolute;
+    font-size: 1.2rem;
+    color: #ffcc00;
+    opacity: 0.8;
+}
+
+.flower-1 { top: 0; left: 10%; animation: float 3s infinite ease-in-out; }
+.flower-2 { top: 5px; left: 25%; animation: float 3s infinite ease-in-out 0.3s; }
+.flower-3 { top: 0; left: 45%; animation: float 3s infinite ease-in-out 0.6s; }
+.flower-4 { top: 8px; left: 65%; animation: float 3s infinite ease-in-out 0.9s; }
+.flower-5 { top: 2px; left: 85%; animation: float 3s infinite ease-in-out 1.2s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Closing text */
+.closing-text {
+    margin-top: 8px !important;
+    font-size: 0.9rem !important;
+    font-style: italic;
+}
+
+.closing-text strong {
+    color: #ffcc00;
+    font-weight: 700;
+}
+
+/* Countdown Timer */
+.countdown {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    width: 100%;
+}
+
+.countdown h4 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+#countdownTimer {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+#countdownTimer div {
+    display: flex;
+    flex-direction: column;
+}
+
+#countdownTimer span {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+#countdownTimer small {
+    font-size: 0.8rem;
+    margin-top: 5px;
+    opacity: 0.9;
+}
+
+.nagaland-tribute {
+    margin-top: 30px;
+    padding: 15px;
+    background: rgba(163, 19, 60, 0.1);
+    border-radius: 10px;
+    text-align: center;
+    border-left: 5px solid #a3133c;
+}
+
+.nagaland-tribute h4 {
+    color: #a3133c;
+    margin-bottom: 5px;
+}
+
+/* Sidebar Styles */
+.photo-frame {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    text-align: center;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.photo-placeholder {
+    color: #ff758c;
+}
+
+.photo-icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.memory-box, .distance-box {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.memory-box h3, .distance-box h3 {
+    color: #a4133c;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.memories {
+    list-style: none;
+}
+
+.memories li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #ffccd5;
+    display: flex;
+    align-items: center;
+}
+
+.memories li:last-child {
+    border-bottom: none;
+}
+
+.memories li i {
+    color: #ff4d6d;
+    margin-right: 10px;
+}
+
+.distance {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+}
+
+.distance-item {
+    text-align: center;
+}
+
+.distance-item h4 {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.distance-item .number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ff4d6d;
+}
+
+.distance-text {
+    font-style: italic;
+    color: #888;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.music-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(255, 118, 140, 0.4);
+}
+
+.music-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 118, 140, 0.6);
+}
+
+.music-btn.playing {
+    background: linear-gradient(to right, #4CAF50, #8BC34A);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+footer p {
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.footer-note {
+    font-style: italic;
+    color: #ff4d6d;
+    font-weight: 600;
+}
+
+/* Flower Background */
+.flower-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .content {
+        flex-direction: column;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    .envelope {
+        height: 300px;
+    }
+    
+    .promise-card {
+        height: 250px;
+    }
+    
+    .promise-text {
+        font-size: 1.2rem;
+    }
+    
+    #countdownTimer span {
+        font-size: 1.4rem;
+    }
+}
+/* Add to your style.css file */
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.05); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Optional: Add styles for the countdown text */
+.countdown-text {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+/* Make the countdown numbers more prominent */
+/* Updated Global Countdown Styles for Left Side */
+.global-countdown {
+    position: fixed;
+    top: 20px;
+    left: 20px; /* Changed from 50% to 20px */
+    transform: none; /* Removed translateX(-50%) */
+    width: 350px; /* Fixed width for left side */
+    max-width: 350px; /* Set max-width */
+    background: linear-gradient(135deg, rgba(255, 143, 163, 0.95) 0%, rgba(255, 77, 109, 0.95) 100%);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(255, 77, 109, 0.4);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    animation: slideInLeft 0.8s ease-out; /* Changed animation */
+}
+
+/* Updated animation for left side entry */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Updated countdown grid for left side layout */
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for left side */
+    grid-template-rows: repeat(2, 1fr); /* 2 rows */
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* Update time units for left side layout */
+.time-unit {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 12px 5px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    min-height: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.time-unit:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-3px);
+}
+
+.time-unit span {
+    display: block;
+    font-size: 1.8rem; /* Slightly smaller for left side */
+    font-weight: 800;
+    color: #ffcc00;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    font-family: 'Arial', sans-serif;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.time-unit small {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: white;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+/* Update countdown title for left side */
+.countdown-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.countdown-title h3 {
+    font-size: 1.2rem; /* Smaller font for left side */
+    margin: 10px 0 5px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    line-height: 1.3;
+}
+
+.countdown-title p {
+    font-size: 1rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.countdown-title i {
+    font-size: 1.8rem;
+    color: #ffcc00;
+    animation: heartbeat 1.5s infinite;
+}
+
+/* Update countdown message for left side */
+.countdown-message {
+    text-align: center;
+    font-size: 0.95rem;
+    color: white;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    margin-top: 10px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    line-height: 1.3;
+}
+
+/* Update progress bar for left side */
+.countdown-progress {
+    margin-top: 15px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffcc00, #ff9900);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 1s ease;
+}
+
+.progress-text {
+    text-align: center;
+    color: white;
+    font-size: 0.8rem;
+    opacity: 0.8;
+    line-height: 1.2;
+}
+
+/* Update container margin for left side countdown */
+.container {
+    margin-top: 20px;
+    margin-left: 400px; /* Add margin to accommodate left countdown */
+    transition: margin-left 0.3s ease;
+}
+
+/* Responsive adjustments for left side countdown */
+@media (max-width: 1200px) {
+    .global-countdown {
+        width: 320px;
+        max-width: 320px;
+    }
+    
+    .container {
+        margin-left: 360px;
+    }
+}
+
+@media (max-width: 992px) {
+    .global-countdown {
+        width: 300px;
+        max-width: 300px;
+        padding: 15px;
+    }
+    
+    .time-unit span {
+        font-size: 1.6rem;
+    }
+    
+    .countdown-title h3 {
+        font-size: 1.1rem;
+    }
+    
+    .container {
+        margin-left: 340px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* For tablets and smaller, switch to top bar layout */
+    .global-countdown {
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 95%;
+        max-width: 95%;
+        padding: 15px;
+    }
+    
+    .countdown-grid {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: 1fr;
+        gap: 8px;
+    }
+    
+    .time-unit {
+        padding: 10px 5px;
+        min-height: 60px;
+    }
+    
+    .time-unit span {
+        font-size: 1.4rem;
+    }
+    
+    .time-unit small {
+        font-size: 0.7rem;
+    }
+    
+    .countdown-title h3 {
+        font-size: 1.1rem;
+    }
+    
+    .container {
+        margin-left: 0;
+        margin-top: 180px; /* Increased for mobile top layout */
+    }
+}
+
+@media (max-width: 600px) {
+    .global-countdown {
+        padding: 12px;
+        top: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 98%;
+        max-width: 98%;
+    }
+    
+    .countdown-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 6px;
+    }
+    
+    .time-unit span {
+        font-size: 1.3rem;
+    }
+    
+    .time-unit small {
+        font-size: 0.65rem;
+    }
+    
+    .countdown-title h3 {
+        font-size: 1rem;
+    }
+    
+    .countdown-message {
+        font-size: 0.85rem;
+        padding: 6px;
+    }
+    
+    .container {
+        margin-top: 200px;
+    }
+}
+
+@media (max-width: 400px) {
+    .global-countdown {
+        padding: 10px;
+    }
+    
+    .countdown-grid {
+        gap: 4px;
+    }
+    
+    .time-unit {
+        padding: 8px 2px;
+        min-height: 55px;
+    }
+    
+    .time-unit span {
+        font-size: 1.2rem;
+    }
+    
+    .time-unit small {
+        font-size: 0.6rem;
+    }
+    
+    .countdown-title h3 {
+        font-size: 0.9rem;
+    }
+    
+    .countdown-message {
+        font-size: 0.8rem;
+    }
+    
+    .container {
+        margin-top: 180px;
+    }
+}
+
+/* Optional: Add a toggle button to hide/show countdown on small screens */
+.countdown-toggle {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 1001;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+    .countdown-toggle {
+        display: block;
+    }
+    
+    .global-countdown.hidden {
+        transform: translateX(-50%) translateY(-150%);
+    }
+}
